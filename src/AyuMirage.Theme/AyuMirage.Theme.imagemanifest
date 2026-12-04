@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageManifest xmlns="http://schemas.microsoft.com/VisualStudio/ImageManifestSchema/2014">
+  <Symbols>
+    <String Name="Resources" Value="/AyuMirage.Theme;component/Resources" />
+    <Guid Name="AyuMirageImages" Value="{e597250f-6fbc-4caa-8e67-ccc7a8d5a496}" />
+    <ID Name="AyuMirageSwatch" Value="1" />
+  </Symbols>
+  <Images>
+    <!-- No color inversion: the swatch shows the theme's real colors on any background. -->
+    <Image Guid="$(AyuMirageImages)" ID="$(AyuMirageSwatch)" AllowColorInversion="false">
+      <Source Uri="$(Resources)/AyuMirageSwatch.xaml" />
+    </Image>
+  </Images>
+  <ImageLists />
+</ImageManifest>

@@ -1,0 +1,7 @@
+<!-- Theme menu swatch, drawn like the built-in ones: accent frame around the background color. -->
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <Canvas Width="16" Height="16" Background="#00FFFFFF">
+    <Path Data="M1,1L15,1 15,15 1,15z" Fill="#FF72CFFE" />
+    <Path Data="M2,2L14,2 14,14 2,14z" Fill="#FF242835" />
+  </Canvas>
+</Viewbox>

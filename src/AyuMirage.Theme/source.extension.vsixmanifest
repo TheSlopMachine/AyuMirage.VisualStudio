@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="AyuMirage.Theme.244e17f8-fd8b-4da4-b6a1-438bf9f8c25e" Version="1.0.0" Language="en-US" Publisher="AyuMirage" />
+    <DisplayName>Ayu Mirage Theme</DisplayName>
+    <Description xml:space="preserve">Ayu Mirage color theme for Visual Studio 2026, recreated from Zed's Ayu Mirage. Covers the whole IDE (window chrome, tool windows, dialogs, designers) and syntax highlighting for C#, VB, C++, XAML, XML, HTML, CSS, JSON and SQL.</Description>
+    <License>LICENSE.txt</License>
+    <Icon>Resources\icon.png</Icon>
+    <PreviewImage>Resources\preview.png</PreviewImage>
+    <Tags>theme, color theme, ayu, mirage, dark, zed</Tags>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0,19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0,19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[18.0,19.0)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <!-- Theme registration and colors (works on its own). -->
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="AyuMirage.pkgdef" />
+    <!-- Package that adds the iconed Tools > Theme > Ayu Mirage command. -->
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
+  </Assets>
+</PackageManifest>

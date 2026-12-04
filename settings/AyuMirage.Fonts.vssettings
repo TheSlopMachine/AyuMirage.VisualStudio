@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Zed's default fonts for Visual Studio (Tools > Import and Export Settings > Import selected
+  environment settings). Only font faces and sizes are set; colors come from the theme.
+  - Code (editor, Output, Find Results, Command/Immediate windows, Terminal): Lilex, 11 pt
+    (Zed's 15 px buffer font).
+  - Environment (menus, tool windows, dialogs): IBM Plex Sans, 9 pt (Visual Studio's own UI size).
+  Install the fonts first: scripts/Set-AyuMirageFonts.ps1.
+-->
+<UserSettings>
+  <ApplicationIdentity version="18.0" />
+  <ToolsOptions />
+  <Category name="Environment_Group" RegisteredName="Environment_Group">
+    <Category name="Environment_FontsAndColors" Category="{1EDA5DD4-927A-43a7-810E-7FD247D0DA1D}" Package="{DA9FB551-C724-11d0-AE1F-00A0C90FFFC3}" RegisteredName="Environment_FontsAndColors" PackageName="CVsShellPackage">
+      <PropertyValue name="Version">2</PropertyValue>
+      <FontsAndColors Version="2.0">
+        <Categories>
+          <!-- Environment -->
+          <Category GUID="{1F987C00-E7C4-4869-8A17-23FD602268B0}" FontName="IBM Plex Sans" FontSize="9" CharSet="1" FontIsDefault="No">
+            <Items />
+          </Category>
+          <!-- Text Editor -->
+          <Category GUID="{A27B4E24-A735-4D1D-B8E7-9716E1E3D8E0}" FontName="Lilex" FontSize="11" CharSet="1" FontIsDefault="No">
+            <Items />
+          </Category>
+          <!-- Output Window -->
+          <Category GUID="{9973EFDF-317D-431C-8BC1-5E88CBFD4F7F}" FontName="Lilex" FontSize="10" CharSet="1" FontIsDefault="No">
+            <Items />
+          </Category>
+          <!-- Find Results -->
+          <Category GUID="{5C48B2CB-0366-4FBF-9786-0BB37E945687}" FontName="Lilex" FontSize="10" CharSet="1" FontIsDefault="No">
+            <Items />
+          </Category>
+          <!-- Command Window -->
+          <Category GUID="{EE1BE240-4E81-4BEB-8EEA-54322B6B1BF5}" FontName="Lilex" FontSize="10" CharSet="1" FontIsDefault="No">
+            <Items />
+          </Category>
+          <!-- Immediate Window -->
+          <Category GUID="{6BB65C5A-2F31-4BDE-9F48-8A38DC0C63E7}" FontName="Lilex" FontSize="10" CharSet="1" FontIsDefault="No">
+            <Items />
+          </Category>
+          <!-- Terminal -->
+          <Category GUID="{24689D95-4F79-475F-81F0-D6E351D7BCD0}" FontName="Lilex" FontSize="10" CharSet="1" FontIsDefault="No">
+            <Items />
+          </Category>
+        </Categories>
+      </FontsAndColors>
+    </Category>
+  </Category>
+</UserSettings>

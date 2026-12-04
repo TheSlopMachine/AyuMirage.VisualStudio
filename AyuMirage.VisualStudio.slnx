@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="build.ps1" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+    <File Path="THIRD-PARTY-NOTICES.md" />
+  </Folder>
+  <Folder Name="/palette/">
+    <File Path="palette/LICENSE" />
+    <File Path="palette/zed-ayu.json" />
+  </Folder>
+  <Folder Name="/scripts/">
+    <File Path="scripts/Set-AyuMirageFonts.ps1" />
+  </Folder>
+  <Folder Name="/settings/">
+    <File Path="settings/AyuMirage.Fonts.vssettings" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/AyuMirage.Theme/AyuMirage.Theme.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/ThemeGenerator/ThemeGenerator.csproj" />
+  </Folder>
+</Solution>
