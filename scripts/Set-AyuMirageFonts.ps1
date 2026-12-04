@@ -65,13 +65,31 @@ public static extern System.IntPtr SendMessageTimeoutW(System.IntPtr hWnd, uint 
 '@
 
 function Get-FontFaceName([string] $path) {
-    # "Lilex Bold Italic", "IBM Plex Sans SemiBold", as Windows lists them in the registry.
-    Add-Type -AssemblyName PresentationCore
-    $typeface = [Windows.Media.GlyphTypeface]::new([Uri]::new($path))
-    $culture = [Globalization.CultureInfo]::GetCultureInfo('en-US')
-    $family = $typeface.Win32FamilyNames[$culture]
-    $face = $typeface.Win32FaceNames[$culture]
-    if ($face -and $face -ne 'Regular') { "$family $face" } else { $family }
+    # The font's full name ("Lilex Bold Italic", "IBM Plex Sans SemiBold"), which Windows uses for
+    # the registry entry. Read straight from the TrueType 'name' table: Windows/Unicode/US English.
+    $bytes = [IO.File]::ReadAllBytes($path)
+    $u16 = { param($o) ([int]$bytes[$o] -shl 8) -bor $bytes[$o + 1] }
+    $u32 = { param($o) ([long](& $u16 $o) -shl 16) -bor (& $u16 ($o + 2)) }
+
+    $table = $null
+    for ($i = 0; $i -lt (& $u16 4); $i++) {
+        $record = 12 + 16 * $i
+        if ([Text.Encoding]::ASCII.GetString($bytes, $record, 4) -eq 'name') { $table = [int](& $u32 ($record + 8)); break }
+    }
+    if ($null -eq $table) { throw "No name table in $path." }
+
+    $strings = $table + (& $u16 ($table + 4))
+    $names = @{}
+    for ($i = 0; $i -lt (& $u16 ($table + 2)); $i++) {
+        $record = $table + 6 + 12 * $i
+        $platform, $encoding, $language, $id, $length, $offset = 0..5 | ForEach-Object { & $u16 ($record + 2 * $_) }
+        if ($platform -eq 3 -and $encoding -eq 1 -and $language -eq 0x409) {
+            $names[$id] = [Text.Encoding]::BigEndianUnicode.GetString($bytes, $strings + $offset, $length)
+        }
+    }
+    if ($names[4]) { return $names[4] }
+    if ($names[1]) { return (@($names[1], $names[2]) -ne 'Regular' -ne $null) -join ' ' }
+    throw "No English font name in $path."
 }
 
 function Install-FontFiles([hashtable] $font, [string] $workDir) {
@@ -97,8 +115,10 @@ function Install-FontFiles([hashtable] $font, [string] $workDir) {
     foreach ($file in $files) {
         $destination = Join-Path $target $file.Name
         if ($PSCmdlet.ShouldProcess($destination, 'Install font')) {
-            Copy-Item $file.FullName $destination -Force
-            Set-ItemProperty $registry -Name "$(Get-FontFaceName $destination) (TrueType)" -Value $destination
+            # A loaded font file cannot be overwritten, so only copy when it differs (or is missing).
+            $same = (Test-Path $destination) -and (Get-FileHash $destination).Hash -eq (Get-FileHash $file.FullName).Hash
+            if (-not $same) { Copy-Item $file.FullName $destination -Force }
+            Set-ItemProperty $registry -Name "$(Get-FontFaceName $file.FullName) (TrueType)" -Value $destination
             [void][AyuMirage.FontApi]::AddFontResourceW($destination)
         }
     }
