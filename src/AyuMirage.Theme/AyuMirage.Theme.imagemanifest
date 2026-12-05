@@ -5,6 +5,12 @@
     <Guid Name="AyuMirageImages" Value="{e597250f-6fbc-4caa-8e67-ccc7a8d5a496}" />
     <ID Name="AyuMirageSwatch" Value="1" />
     <ID Name="AyuMirageReducedSwatch" Value="2" />
+    <ID Name="AyuMirageNordicAshSwatch" Value="3" />
+    <ID Name="AyuMirageGlacierSageSwatch" Value="4" />
+    <ID Name="AyuMirageWarmObsidianSwatch" Value="5" />
+    <ID Name="AyuMirageAmethystInkSwatch" Value="6" />
+    <ID Name="AyuMirageAlabasterNightSwatch" Value="7" />
+    <ID Name="AyuMiragePhosphorStealthSwatch" Value="8" />
   </Symbols>
   <Images>
     <!-- No color inversion: the swatch shows the theme's real colors on any background. -->
@@ -13,6 +19,24 @@
     </Image>
     <Image Guid="$(AyuMirageImages)" ID="$(AyuMirageReducedSwatch)" AllowColorInversion="false">
       <Source Uri="$(Resources)/AyuMirageReducedSwatch.xaml" />
+    </Image>
+    <Image Guid="$(AyuMirageImages)" ID="$(AyuMirageNordicAshSwatch)" AllowColorInversion="false">
+      <Source Uri="$(Resources)/AyuMirageNordicAshSwatch.xaml" />
+    </Image>
+    <Image Guid="$(AyuMirageImages)" ID="$(AyuMirageGlacierSageSwatch)" AllowColorInversion="false">
+      <Source Uri="$(Resources)/AyuMirageGlacierSageSwatch.xaml" />
+    </Image>
+    <Image Guid="$(AyuMirageImages)" ID="$(AyuMirageWarmObsidianSwatch)" AllowColorInversion="false">
+      <Source Uri="$(Resources)/AyuMirageWarmObsidianSwatch.xaml" />
+    </Image>
+    <Image Guid="$(AyuMirageImages)" ID="$(AyuMirageAmethystInkSwatch)" AllowColorInversion="false">
+      <Source Uri="$(Resources)/AyuMirageAmethystInkSwatch.xaml" />
+    </Image>
+    <Image Guid="$(AyuMirageImages)" ID="$(AyuMirageAlabasterNightSwatch)" AllowColorInversion="false">
+      <Source Uri="$(Resources)/AyuMirageAlabasterNightSwatch.xaml" />
+    </Image>
+    <Image Guid="$(AyuMirageImages)" ID="$(AyuMiragePhosphorStealthSwatch)" AllowColorInversion="false">
+      <Source Uri="$(Resources)/AyuMiragePhosphorStealthSwatch.xaml" />
     </Image>
   </Images>
   <ImageLists />

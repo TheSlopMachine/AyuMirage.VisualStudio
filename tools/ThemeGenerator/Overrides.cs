@@ -27,7 +27,7 @@ internal sealed class Overrides
     /// <summary>Entries not present in VS Dark that the theme adds (key -> names), e.g. Roslyn field/property classifications.</summary>
     public Dictionary<string, List<string>> Additions { get; } = new(StringComparer.Ordinal);
 
-    public Overrides(Palette p, bool reduced)
+    public Overrides(Palette p, bool reduced = false, SyntaxScheme? scheme = null)
     {
         var editorBg = p.EditorBackground;
         var text = p.Text;
@@ -90,14 +90,37 @@ internal sealed class Overrides
         var (braceOne, braceTwo) = (function, constant);
         var ansiWhite = punctuation;
 
+        // Code roles Zed does not separate; the variants below can give them their own colors.
+        var codeText = text;                 // plain code: identifiers, literals Visual Studio leaves uncolored
+        var control = keyword;               // if, for, return, throw, ...
+        var docTag = comment;                // doc comment delimiters (///, <, >) and tag names
+        var docAttributeName = docComment;
+        var docAttributeValue = docComment;
+        var regexClass = blue;
+        var regexOperator = op;
+
         if (reduced)
         {
             // Visual Studio 2017 style: only keywords, types, strings, comments, preprocessor and
             // excluded code are colored; identifiers, members, numbers and operators are plain text.
-            function = property = variable = parameter = ns = label = variant = constant = text;
-            op = punctuation = number = attribute = text;
-            escape = regex = str;
+            function = property = variable = parameter = ns = label = variant = constant = codeText;
+            op = punctuation = number = attribute = codeText;
+            escape = regex = regexClass = regexOperator = str;
             enumType = type;
+        }
+        else if (scheme is not null)
+        {
+            codeText = variable = parameter = property = ns = label = variant = scheme.Logic;
+            function = scheme.Declarations;
+            type = enumType = scheme.Types;
+            keyword = preproc = attribute = scheme.Keywords;
+            control = scheme.Conditionals;
+            number = constant = scheme.Constants;
+            str = escape = regex = regexClass = regexOperator = scheme.Strings;
+            op = punctuation = scheme.Punctuation;
+            comment = docComment = scheme.CommentsText;
+            docTag = docAttributeName = scheme.CommentsDocTags;
+            docAttributeValue = scheme.CommentsDocAttributes;
         }
 
         // ---------------- Window chrome (VS 2026 Fluent tokens) ----------------
@@ -163,7 +186,7 @@ internal sealed class Overrides
 
         // ---------------- Text editor: surfaces ----------------
         const string TM = "Text Editor Text Manager Items";
-        Set(TM, "Plain Text", editorBg, text);
+        Set(TM, "Plain Text", editorBg, codeText);
         Bg(TM, "Selected Text", selection);
         Bg(TM, "Inactive Selected Text", inactiveSelection);
         Bg(TM, "Indicator Margin", editorBg);
@@ -237,7 +260,7 @@ internal sealed class Overrides
         Fg(MEF, "Excluded Code", excluded);
         Fg(MEF, "Preprocessor Keyword", preproc);
         Fg(MEF, "Operator", op);
-        Fg(MEF, "Literal", text);
+        Fg(MEF, "Literal", codeText);
         Fg(MEF, "String", str);
         Fg(MEF, "Number", number);
         Fg(MEF, "Type", type);
@@ -253,11 +276,11 @@ internal sealed class Overrides
         Fg(MEF, "string - escape character", escape);
         Fg(MEF, "Stale Code", excluded);
         Fg(MEF, "RegularExpressionClassificationFormat", regex);
-        Fg(MEF, "XmlDocAttributeClassificationFormat", docComment);
+        Fg(MEF, "XmlDocAttributeClassificationFormat", docAttributeValue);
         Fg(MEF, "XmlDocCommentClassificationFormat", comment);
-        Fg(MEF, "XmlDocTagClassificationFormat", comment);
+        Fg(MEF, "XmlDocTagClassificationFormat", docTag);
         Fg(MEF, "XML Doc Comment", comment);
-        Fg(MEF, "XML Doc Tag", comment);
+        Fg(MEF, "XML Doc Tag", docTag);
         Fg(MEF, "XmlDelimiterClassificationFormat", markupPunctuation);
         Fg(MEF, "XmlCommentClassificationFormat", comment);
         Fg(MEF, "XmlNameClassificationFormat", tag);
@@ -287,7 +310,7 @@ internal sealed class Overrides
         Fg(MEF, "VBScript Operator", op);
         Fg(MEF, "VBScript Number", number);
         Fg(MEF, "VBScript String", str);
-        Fg(MEF, "VBScript Identifier", text);
+        Fg(MEF, "VBScript Identifier", codeText);
         Fg(MEF, "VBScript Function Block Start", keyword);
         Fg(MEF, "Roslyn - Interactive Window Error Output", p.Error);
         Fg(MEF, "Roslyn - Interactive Window Output", text);
@@ -307,11 +330,11 @@ internal sealed class Overrides
         Fg(LS, "User Types(Delegates)", type);
         Fg(LS, "User Types(Enums)", enumType);
         Fg(LS, "User Types(Type parameters)", type);
-        Fg(LS, "XML Doc Attribute", docComment);
+        Fg(LS, "XML Doc Attribute", docAttributeValue);
         Fg(LS, "XML CData Section", regex);
         Fg(LS, "XML Comment", comment);
         Fg(LS, "String(C# @ Verbatim)", str);
-        Fg(LS, "Text", text);
+        Fg(LS, "Text", codeText);
         Fg(LS, "Error", p.Error);
         Fg(LS, "XAML Text", text);
         Fg(LS, "XAML Keyword", keyword);
@@ -343,10 +366,10 @@ internal sealed class Overrides
 
         // ---------------- Roslyn (C# / VB) ----------------
         const string R = "Roslyn Text Editor MEF Items";
-        Fg(R, "preprocessor text", text);
+        Fg(R, "preprocessor text", codeText);
         Fg(R, "punctuation", punctuation);
         Fg(R, "string - verbatim", str);
-        Fg(R, "keyword - control", keyword);
+        Fg(R, "keyword - control", control);
         Fg(R, "operator - overloaded", op);
         Fg(R, "class name", type);
         Fg(R, "delegate name", type);
@@ -360,20 +383,20 @@ internal sealed class Overrides
         Fg(R, "method name", function);
         Fg(R, "extension method name", function);
         Set(R, "inline hints", hintBg, hint);
-        Fg(R, "xml doc comment - attribute name", docComment);
-        Fg(R, "xml doc comment - attribute quotes", docComment);
-        Fg(R, "xml doc comment - attribute value", docComment);
+        Fg(R, "xml doc comment - attribute name", docAttributeName);
+        Fg(R, "xml doc comment - attribute quotes", docAttributeValue);
+        Fg(R, "xml doc comment - attribute value", docAttributeValue);
         Fg(R, "xml doc comment - cdata section", docComment);
         Fg(R, "xml doc comment - comment", comment);
-        Fg(R, "xml doc comment - delimiter", comment);
+        Fg(R, "xml doc comment - delimiter", docTag);
         Fg(R, "xml doc comment - entity reference", docComment);
-        Fg(R, "xml doc comment - name", comment);
-        Fg(R, "xml doc comment - processing instruction", comment);
+        Fg(R, "xml doc comment - name", docTag);
+        Fg(R, "xml doc comment - processing instruction", docTag);
         Fg(R, "xml doc comment - text", docComment);
         Fg(R, "regex - comment", comment);
-        Fg(R, "regex - character class", blue);
-        Fg(R, "regex - anchor", op);
-        Fg(R, "regex - quantifier", op);
+        Fg(R, "regex - character class", regexClass);
+        Fg(R, "regex - anchor", regexOperator);
+        Fg(R, "regex - quantifier", regexOperator);
         Fg(R, "regex - grouping", regex);
         Fg(R, "regex - alternation", regex);
         Fg(R, "regex - text", regex);
@@ -405,7 +428,7 @@ internal sealed class Overrides
         Add(R, "json - number", null, number);
         Add(R, "json - string", null, str);
         Add(R, "json - keyword", null, constant);
-        Add(R, "json - text", null, text);
+        Add(R, "json - text", null, codeText);
         Add(R, "json - punctuation", null, punctuation);
         Add(R, "json - operator", null, op);
         Add(R, "json - property name", null, property);
@@ -439,7 +462,7 @@ internal sealed class Overrides
         Fg(C, "CppOperatorSemanticTokenFormat", op);
         Fg(C, "CppMemberOperatorSemanticTokenFormat", op);
         Fg(C, "CppNewDeleteSemanticTokenFormat", keyword);
-        Fg(C, "CppControlKeywordSyntacticTokenFormat", keyword);
+        Fg(C, "CppControlKeywordSyntacticTokenFormat", control);
         Fg(C, "CppStringEscapeCharacterSyntacticTokenFormat", escape);
         Fg(C, "CppStringDelimiterCharacterSyntacticTokenFormat", str);
         Set(C, "CppInlineHintsFormat", hintBg, hint);

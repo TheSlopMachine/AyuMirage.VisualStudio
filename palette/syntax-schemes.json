@@ -1,0 +1,113 @@
+{
+  "$comment": "Alternative syntax colors on the Ayu Mirage UI. Each entry becomes a theme. Roles: logic = plain code (variables, parameters, members, namespaces); declarations = methods (Visual Studio does not tell declarations from calls); types = type names; keywords = keywords and preprocessor; conditionals = control keywords (if, for, return, throw...: Visual Studio classifies them together, so flowExits is not used); constants = numbers and constant names; strings = strings, escapes and regex; punctuation = punctuation and operators; commentsText = comments and doc comment text; commentsDocTags = doc comment delimiters, tag and attribute names; commentsDocAttributes = doc comment attribute values.",
+  "schemes": [
+    {
+      "id": "ded04b81-dfa1-4f63-906d-37f962e70526",
+      "name": "Ayu Mirage Nordic Ash",
+      "colors": {
+        "logic": "#dde1e9",
+        "declarations": "#e2b36b",
+        "types": "#8f9dad",
+        "keywords": "#7c8391",
+        "conditionals": "#9aa2b2",
+        "flowExits": "#d98175",
+        "constants": "#a3abbb",
+        "strings": "#93b374",
+        "punctuation": "#5e6573",
+        "commentsText": "#838a99",
+        "commentsDocTags": "#535966",
+        "commentsDocAttributes": "#6d7482"
+      }
+    },
+    {
+      "id": "9eb761de-90d4-491f-993b-c232ae30fd86",
+      "name": "Ayu Mirage Glacier & Sage",
+      "colors": {
+        "logic": "#dce2eb",
+        "declarations": "#72bfd6",
+        "types": "#8995a6",
+        "keywords": "#737d8c",
+        "conditionals": "#939dad",
+        "flowExits": "#c988a5",
+        "constants": "#96a3b8",
+        "strings": "#7db89d",
+        "punctuation": "#565f6e",
+        "commentsText": "#7e8899",
+        "commentsDocTags": "#4c5463",
+        "commentsDocAttributes": "#677182"
+      }
+    },
+    {
+      "id": "cafe9f7b-148a-4818-9fae-9518f77d541b",
+      "name": "Ayu Mirage Warm Obsidian",
+      "colors": {
+        "logic": "#e5dfd5",
+        "declarations": "#dfb26b",
+        "types": "#a39b90",
+        "keywords": "#878077",
+        "conditionals": "#aca499",
+        "flowExits": "#d67c6b",
+        "constants": "#b5ab9e",
+        "strings": "#a3b36d",
+        "punctuation": "#67615a",
+        "commentsText": "#8d867e",
+        "commentsDocTags": "#59544e",
+        "commentsDocAttributes": "#756f68"
+      }
+    },
+    {
+      "id": "77d6b97e-8d35-49fe-9346-21212d8b5d0b",
+      "name": "Ayu Mirage Amethyst Ink",
+      "colors": {
+        "logic": "#dedee6",
+        "declarations": "#b49ee0",
+        "types": "#9394a6",
+        "keywords": "#7c7d8e",
+        "conditionals": "#a0a1b3",
+        "flowExits": "#d9947c",
+        "constants": "#a8a4bf",
+        "strings": "#8eb59b",
+        "punctuation": "#5d5e6e",
+        "commentsText": "#848596",
+        "commentsDocTags": "#535463",
+        "commentsDocAttributes": "#6e6f80"
+      }
+    },
+    {
+      "id": "b9304881-559d-45eb-9246-dad203ee4f9e",
+      "name": "Ayu Mirage Alabaster Night",
+      "colors": {
+        "logic": "#dfe3ea",
+        "declarations": "#75b8e0",
+        "types": "#989fa8",
+        "keywords": "#787f8a",
+        "conditionals": "#8f96a3",
+        "flowExits": "#8f96a3",
+        "constants": "#c39be0",
+        "strings": "#90bd75",
+        "punctuation": "#595f69",
+        "commentsText": "#b8a972",
+        "commentsDocTags": "#70684d",
+        "commentsDocAttributes": "#948862"
+      }
+    },
+    {
+      "id": "fc5467ae-8c69-4ae8-a3c2-935a386e7042",
+      "name": "Ayu Mirage Phosphor Stealth",
+      "colors": {
+        "logic": "#dcdfe3",
+        "declarations": "#7ac9a7",
+        "types": "#9599a0",
+        "keywords": "#7a7e85",
+        "conditionals": "#a3a7ae",
+        "flowExits": "#a3a7ae",
+        "constants": "#b0b4bc",
+        "strings": "#8cb382",
+        "punctuation": "#595d63",
+        "commentsText": "#7e828a",
+        "commentsDocTags": "#4e5259",
+        "commentsDocAttributes": "#686c73"
+      }
+    }
+  ]
+}

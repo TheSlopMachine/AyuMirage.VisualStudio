@@ -1,0 +1,8 @@
+<!-- Ayu Mirage Warm Obsidian: declarations color frame, Ayu Mirage editor background, string color corner. -->
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <Canvas Width="16" Height="16" Background="#00FFFFFF">
+    <Path Data="M1,1L15,1 15,15 1,15z" Fill="#FFDFB26B" />
+    <Path Data="M2,2L14,2 14,14 2,14z" Fill="#FF242835" />
+    <Path Data="M9,9L14,9 14,14 9,14z" Fill="#FFA3B36D" />
+  </Canvas>
+</Viewbox>

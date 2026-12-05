@@ -17,6 +17,14 @@ internal static class ThemeIds
     [
         (AyuMirage, ApplyAyuMirageCommand),
         (AyuMirageReduced, ApplyAyuMirageReducedCommand),
+
+        // Syntax schemes from palette/syntax-schemes.json; commands 0x0102 and up.
+        (new("ded04b81-dfa1-4f63-906d-37f962e70526"), 0x0102), // Ayu Mirage Nordic Ash
+        (new("9eb761de-90d4-491f-993b-c232ae30fd86"), 0x0103), // Ayu Mirage Glacier & Sage
+        (new("cafe9f7b-148a-4818-9fae-9518f77d541b"), 0x0104), // Ayu Mirage Warm Obsidian
+        (new("77d6b97e-8d35-49fe-9346-21212d8b5d0b"), 0x0105), // Ayu Mirage Amethyst Ink
+        (new("b9304881-559d-45eb-9246-dad203ee4f9e"), 0x0106), // Ayu Mirage Alabaster Night
+        (new("fc5467ae-8c69-4ae8-a3c2-935a386e7042"), 0x0107), // Ayu Mirage Phosphor Stealth
     ];
 
     public static readonly Guid HighContrast = new("a5c004b4-2d4b-494e-bf01-45fc492522c7");

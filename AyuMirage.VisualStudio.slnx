@@ -10,6 +10,7 @@
   </Folder>
   <Folder Name="/palette/">
     <File Path="palette/LICENSE" />
+    <File Path="palette/syntax-schemes.json" />
     <File Path="palette/zed-ayu.json" />
   </Folder>
   <Folder Name="/scripts/">

@@ -22,7 +22,7 @@ namespace AyuMirage.Theme;
 /// </remarks>
 [PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]
 [Guid(ThemeIds.PackageGuidString)]
-[ProvideMenuResource("Menus.ctmenu", 2)]
+[ProvideMenuResource("Menus.ctmenu", 3)]
 [ProvideAutoLoad(VSConstants.UICONTEXT.ShellInitialized_string, PackageAutoLoadFlags.BackgroundLoad)]
 [ProvideBindingPath]
 public sealed class AyuMirageThemePackage : AsyncPackage
