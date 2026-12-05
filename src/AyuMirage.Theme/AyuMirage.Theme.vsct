@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Adds "Ayu Mirage" to Tools > Theme, after the built-in themes and before the list of other
+  Adds "Ayu Mirage" and "Ayu Mirage Reduced" to Tools > Theme, after the built-in themes and before the list of other
   extension themes, with the same flags and icon style as the built-in theme commands.
   Group and command ids of the Theme menu come from Visual Studio's WindowManager.ctmenu.
 -->
@@ -18,15 +18,27 @@
           <ButtonText>Ayu Mirage</ButtonText>
         </Strings>
       </Button>
-    </Buttons>
-  </Commands>
+      <Button guid="guidAyuMirageCommandSet" id="cmdidApplyAyuMirageReduced" priority="0x0021" type="Button">
+        <Parent guid="guidThemeSwitcherMenus" id="ThemeListGroup" />
+        <Icon guid="guidAyuMirageImages" id="AyuMirageReducedSwatch" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <CommandFlag>KeepMenuOpen</CommandFlag>
+        <CommandFlag>SelectionPatternAvailable</CommandFlag>
+        <Strings>
+          <ButtonText>Ayu Mirage Reduced</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>  </Commands>
   <Symbols>
     <GuidSymbol name="guidAyuMirageThemePackage" value="{055884b6-686a-49ae-8cad-1bf9fefa3f65}" />
     <GuidSymbol name="guidAyuMirageCommandSet" value="{2dbf9bea-accc-4797-98ae-e1b7d0385112}">
       <IDSymbol name="cmdidApplyAyuMirage" value="0x0100" />
+      <IDSymbol name="cmdidApplyAyuMirageReduced" value="0x0101" />
     </GuidSymbol>
     <GuidSymbol name="guidAyuMirageImages" value="{e597250f-6fbc-4caa-8e67-ccc7a8d5a496}">
       <IDSymbol name="AyuMirageSwatch" value="1" />
+      <IDSymbol name="AyuMirageReducedSwatch" value="2" />
     </GuidSymbol>
     <!-- Visual Studio's Theme menu (WindowManagement package). -->
     <GuidSymbol name="guidThemeSwitcherMenus" value="{b085b83d-1552-4852-8c77-e77f9c749673}">

@@ -22,7 +22,7 @@ namespace AyuMirage.Theme;
 /// </remarks>
 [PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]
 [Guid(ThemeIds.PackageGuidString)]
-[ProvideMenuResource("Menus.ctmenu", 1)]
+[ProvideMenuResource("Menus.ctmenu", 2)]
 [ProvideAutoLoad(VSConstants.UICONTEXT.ShellInitialized_string, PackageAutoLoadFlags.BackgroundLoad)]
 [ProvideBindingPath]
 public sealed class AyuMirageThemePackage : AsyncPackage
@@ -43,9 +43,12 @@ public sealed class AyuMirageThemePackage : AsyncPackage
             return;
         }
 
-        var command = new OleMenuCommand(OnApplyAyuMirage, new CommandID(ThemeIds.CommandSet, ThemeIds.ApplyAyuMirageCommand));
-        command.BeforeQueryStatus += OnQueryApplyAyuMirage;
-        commands.AddCommand(command);
+        foreach (var (themeId, commandId) in ThemeIds.OwnThemes)
+        {
+            var command = new OleMenuCommand((_, _) => OnApplyTheme(themeId), new CommandID(ThemeIds.CommandSet, commandId));
+            command.BeforeQueryStatus += (sender, _) => OnQueryApplyTheme((OleMenuCommand)sender, themeId);
+            commands.AddCommand(command);
+        }
 
         priorityTargets = await GetServiceAsync(typeof(SVsRegisterPriorityCommandTarget)) as IVsRegisterPriorityCommandTarget;
         if (priorityTargets is not null)
@@ -74,28 +77,27 @@ public sealed class AyuMirageThemePackage : AsyncPackage
         base.Dispose(disposing);
     }
 
-    private void OnQueryApplyAyuMirage(object sender, EventArgs e)
+    private void OnQueryApplyTheme(OleMenuCommand command, Guid themeId)
     {
         ThreadHelper.ThrowIfNotOnUIThread();
-        var command = (OleMenuCommand)sender;
 
         // Same rules as the built-in theme commands: hidden while a high-contrast theme is active,
-        // checked while Ayu Mirage is the current theme.
+        // checked while the theme is the current one.
         var current = themeService?.CurrentTheme?.ThemeId ?? Guid.Empty;
-        var available = themeService?.Themes.GetThemeFromId(ThemeIds.AyuMirage) is not null
+        var available = themeService?.Themes.GetThemeFromId(themeId) is not null
             && current != ThemeIds.HighContrast
             && !SystemParameters.HighContrast;
         command.Visible = available;
         command.Enabled = available;
-        command.Checked = current == ThemeIds.AyuMirage;
+        command.Checked = current == themeId;
     }
 
-    private void OnApplyAyuMirage(object sender, EventArgs e)
+    private void OnApplyTheme(Guid themeId)
     {
         ThreadHelper.ThrowIfNotOnUIThread();
         if (themeService is not null)
         {
-            ThemeSwitcher.Apply(themeService, ThemeIds.AyuMirage);
+            ThemeSwitcher.Apply(themeService, themeId);
         }
     }
 

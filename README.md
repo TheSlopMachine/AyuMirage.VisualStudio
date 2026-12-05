@@ -4,6 +4,13 @@ Zed's Ayu Mirage theme for Visual Studio 2026 (18.x). It recolors every color Vi
 theme defines (window chrome, menus, tool windows, dialogs, designers and so on) and syntax highlighting,
 and it shows up in **Tools > Theme** with its own color swatch next to the built-in themes.
 
+It comes in two variants with the same UI colors:
+
+- **Ayu Mirage**: Zed's full syntax highlighting.
+- **Ayu Mirage Reduced**: fewer syntax colors, in the spirit of Visual Studio 2017's Light theme.
+  Only keywords, types, strings, comments and preprocessor code are colored; everything else
+  (methods, variables, parameters, members, numbers, operators) is plain text.
+
 ## Install
 
 1. Close Visual Studio.
@@ -13,7 +20,7 @@ and it shows up in **Tools > Theme** with its own color swatch next to the built
    ./build.ps1 -Install
    ```
 
-3. Start Visual Studio and pick **Tools > Theme > Ayu Mirage**.
+3. Start Visual Studio and pick **Tools > Theme > Ayu Mirage** or **Ayu Mirage Reduced**.
 
 Requirements for building: Visual Studio 2026 with the *Visual Studio extension development*
 workload, and the .NET 10 SDK if you regenerate the theme.
@@ -38,8 +45,8 @@ Fonts and Colors**.
 
 ### Uninstall
 
-Switch to another theme first, then remove *Ayu Mirage Theme* in **Extensions > Manage
-Extensions**. If you uninstall while Ayu Mirage is active, Visual Studio falls back to Dark on
+Switch to a theme other than Ayu Mirage first, then remove *Ayu Mirage Theme* in **Extensions > Manage
+Extensions**. If you uninstall while one of its themes is active, Visual Studio falls back to Dark on
 the next start.
 
 ## How the theme is made
@@ -60,8 +67,9 @@ installed Dark theme:
    selection and highlights, the status bar, tabs, Fluent accent tokens and so on. The generator
    fails if an override names a color that does not exist, so typos and colors removed by a
    Visual Studio update show up at once.
-4. It writes `src/AyuMirage.Theme/AyuMirage.pkgdef`: the theme registration (falling back to Dark
-   for anything Visual Studio adds later) and the color data.
+4. It writes `src/AyuMirage.Theme/AyuMirage.pkgdef`: the registration of both themes (falling back
+   to Dark for anything Visual Studio adds later) and their color data. Ayu Mirage Reduced runs the
+   same steps; only the syntax overrides differ (`reduced` in `Overrides.cs`).
 
 Regenerate after changing the generator or after a Visual Studio update:
 
@@ -71,18 +79,23 @@ Regenerate after changing the generator or after a Visual Studio update:
 
 ### Syntax colors
 
-| Element | Color |
-| --- | --- |
-| Keywords | `#ffad65` |
-| Types, properties, markup tags | `#73cfff` / `#72cffe` |
-| Methods, functions, markup attributes | `#ffd173` |
-| Strings | `#d4fe7f` |
-| Numbers, constants, parameters | `#dfbfff` |
-| Enum members | `#fead66` |
-| Operators | `#f29e74` |
-| Regex | `#95e6cb` |
-| Comments / doc comments | `#5c6773` / `#9b9b99` |
-| Variables, namespaces, plain text | `#cccac2` |
+| Element | Ayu Mirage | Ayu Mirage Reduced |
+| --- | --- | --- |
+| Keywords, preprocessor | `#ffad65` | `#ffad65` |
+| Types (classes, structs, interfaces) | `#73cfff` | `#73cfff` |
+| Enum types | `#fead66` | `#73cfff` |
+| Properties, fields, events | `#72cffe` | plain |
+| Methods, functions | `#ffd173` | plain |
+| Strings | `#d4fe7f` | `#d4fe7f` |
+| Escape sequences | `#9b9b99` | as strings |
+| Regex | `#95e6cb` | as strings |
+| Numbers, constants, parameters | `#dfbfff` | plain |
+| Enum members | `#fead66` | plain |
+| Operators | `#f29e74` | plain |
+| Comments / doc comments | `#5c6773` / `#9b9b99` | `#5c6773` / `#9b9b99` |
+| Variables, namespaces, plain text | `#cccac2` | `#cccac2` |
+
+Markup (XAML, HTML, XML, CSS), rainbow braces and the terminal look the same in both variants.
 
 This follows Zed with one deliberate change: Zed paints markup tags and attribute names the same
 blue, which makes XAML and HTML hard to scan, so attribute names use the function yellow.
@@ -93,14 +106,15 @@ Visual Studio gives extension themes a text-only entry at the bottom of **Tools 
 the built-in themes get a color swatch. To match them, the VSIX contains a small package
 (`AyuMirageThemePackage`) that:
 
-- adds an **Ayu Mirage** command with a swatch (`Resources/AyuMirageSwatch.xaml`) to the theme
-  list, right after the built-in themes;
-- hides the duplicate text-only entry with a priority command target that serves the rest of the
+- adds **Ayu Mirage** and **Ayu Mirage Reduced** commands with swatches
+  (`Resources/AyuMirageSwatch.xaml`, `Resources/AyuMirageReducedSwatch.xaml`, which adds a
+  corner mark) to the theme list, right after the built-in themes;
+- hides the duplicate text-only entries with a priority command target that serves the rest of the
   custom-theme list in the same order Visual Studio uses, so other installed themes stay listed
   and keep working.
 
-The package loads in the background when Visual Studio starts. The theme itself lives in
-`AyuMirage.pkgdef` and works without it.
+The package loads in the background when Visual Studio starts. The themes themselves live in
+`AyuMirage.pkgdef` and work without it.
 
 The list of built-in themes the menu shows with swatches is hard-coded in `ThemeIds.cs`
 (`StaticMenuThemes`). If a Visual Studio update adds a built-in theme, add its GUID there, or that

@@ -27,7 +27,7 @@ internal sealed class Overrides
     /// <summary>Entries not present in VS Dark that the theme adds (key -> names), e.g. Roslyn field/property classifications.</summary>
     public Dictionary<string, List<string>> Additions { get; } = new(StringComparer.Ordinal);
 
-    public Overrides(Palette p)
+    public Overrides(Palette p, bool reduced)
     {
         var editorBg = p.EditorBackground;
         var text = p.Text;
@@ -81,6 +81,24 @@ internal sealed class Overrides
         // XAML/HTML hard to scan. Use Ayu's function yellow for attribute names instead.
         var markupAttribute = function;
         var excluded = p.TextPlaceholder;
+
+        // Colors that keep their full value in the reduced variant: markup (XAML, HTML, XML, CSS),
+        // rainbow braces and the terminal are not code syntax.
+        var markupProperty = property;
+        var markupPunctuation = punctuation;
+        var markupOperator = op;
+        var (braceOne, braceTwo) = (function, constant);
+        var ansiWhite = punctuation;
+
+        if (reduced)
+        {
+            // Visual Studio 2017 style: only keywords, types, strings, comments, preprocessor and
+            // excluded code are colored; identifiers, members, numbers and operators are plain text.
+            function = property = variable = parameter = ns = label = variant = constant = text;
+            op = punctuation = number = attribute = text;
+            escape = regex = str;
+            enumType = type;
+        }
 
         // ---------------- Window chrome (VS 2026 Fluent tokens) ----------------
         Bg("ShellInternal", "EnvironmentBackground", p.TitleBar);
@@ -209,8 +227,8 @@ internal sealed class Overrides
         Fg(MEF, "information", p.Info);
         Fg(MEF, "hinted suggestion", p.TextPlaceholder);
         Fg(MEF, "mismatched brace", p.Error);
-        Fg(MEF, "brace pair level one", function);
-        Fg(MEF, "brace pair level two", constant);
+        Fg(MEF, "brace pair level one", braceOne);
+        Fg(MEF, "brace pair level two", braceTwo);
         Fg(MEF, "brace pair level three", blue);
 
         // Syntax (shared MEF classifications).
@@ -240,7 +258,7 @@ internal sealed class Overrides
         Fg(MEF, "XmlDocTagClassificationFormat", comment);
         Fg(MEF, "XML Doc Comment", comment);
         Fg(MEF, "XML Doc Tag", comment);
-        Fg(MEF, "XmlDelimiterClassificationFormat", punctuation);
+        Fg(MEF, "XmlDelimiterClassificationFormat", markupPunctuation);
         Fg(MEF, "XmlCommentClassificationFormat", comment);
         Fg(MEF, "XmlNameClassificationFormat", tag);
         Fg(MEF, "XmlAttributeNameClassificationFormat", markupAttribute);
@@ -254,7 +272,7 @@ internal sealed class Overrides
         Fg(MEF, "CSS Keyword", keyword);
         Fg(MEF, "CSS Comment", comment);
         Fg(MEF, "CSS Selector", selector);
-        Fg(MEF, "CSS Property Name", property);
+        Fg(MEF, "CSS Property Name", markupProperty);
         Fg(MEF, "CSS Property Value", text);
         Fg(MEF, "CSS String Value", str);
         Fg(MEF, "HTML Attribute Name", markupAttribute);
@@ -262,8 +280,8 @@ internal sealed class Overrides
         Fg(MEF, "HTML Comment", comment);
         Fg(MEF, "HTML Element Name", tag);
         Fg(MEF, "HTML Entity", special);
-        Fg(MEF, "HTML Operator", op);
-        Fg(MEF, "HTML Tag Delimiter", punctuation);
+        Fg(MEF, "HTML Operator", markupOperator);
+        Fg(MEF, "HTML Tag Delimiter", markupPunctuation);
         Fg(MEF, "VBScript Keyword", keyword);
         Fg(MEF, "VBScript Comment", comment);
         Fg(MEF, "VBScript Operator", op);
@@ -297,7 +315,7 @@ internal sealed class Overrides
         Fg(LS, "Error", p.Error);
         Fg(LS, "XAML Text", text);
         Fg(LS, "XAML Keyword", keyword);
-        Fg(LS, "XAML Delimiter", punctuation);
+        Fg(LS, "XAML Delimiter", markupPunctuation);
         Fg(LS, "XAML Comment", comment);
         Fg(LS, "XAML Name", tag);
         Fg(LS, "XAML Attribute", markupAttribute);
@@ -306,11 +324,11 @@ internal sealed class Overrides
         Fg(LS, "XAML Attribute Value", str);
         Fg(LS, "XAML Attribute Quotes", str);
         Fg(LS, "XAML Markup Extension Class", type);
-        Fg(LS, "XAML Markup Extension Parameter Name", property);
+        Fg(LS, "XAML Markup Extension Parameter Name", markupProperty);
         Fg(LS, "XAML Markup Extension Parameter Value", str);
         Fg(LS, "XML Text", text);
         Fg(LS, "XML Keyword", keyword);
-        Fg(LS, "XML Delimiter", punctuation);
+        Fg(LS, "XML Delimiter", markupPunctuation);
         Fg(LS, "XML Name", tag);
         Fg(LS, "XML Attribute", markupAttribute);
         Fg(LS, "XML Processing Instruction", comment);
@@ -366,7 +384,7 @@ internal sealed class Overrides
         Fg(R, "xml literal - attribute value", str);
         Fg(R, "xml literal - cdata section", regex);
         Fg(R, "xml literal - comment", comment);
-        Fg(R, "xml literal - delimiter", punctuation);
+        Fg(R, "xml literal - delimiter", markupPunctuation);
         Set(R, "xml literal - embedded expression", activeLine, text);
         Fg(R, "xml literal - entity reference", special);
         Fg(R, "xml literal - name", tag);
@@ -469,7 +487,7 @@ internal sealed class Overrides
         // VS Dark swaps Black/White so "black" text stays readable on a dark background.
         Bg("Ansi", "Black", text);
         Bg("Ansi", "BrightBlack", p.Style("terminal.ansi.bright_white"));
-        Bg("Ansi", "White", punctuation);
+        Bg("Ansi", "White", ansiWhite);
         Bg("Ansi", "BrightWhite", p.TextMuted);
         Bg("Ansi", "Red", p.Red);
         Bg("Ansi", "BrightRed", Rgba.Parse("#f5a89d"));

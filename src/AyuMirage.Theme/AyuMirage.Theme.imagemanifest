@@ -4,11 +4,15 @@
     <String Name="Resources" Value="/AyuMirage.Theme;component/Resources" />
     <Guid Name="AyuMirageImages" Value="{e597250f-6fbc-4caa-8e67-ccc7a8d5a496}" />
     <ID Name="AyuMirageSwatch" Value="1" />
+    <ID Name="AyuMirageReducedSwatch" Value="2" />
   </Symbols>
   <Images>
     <!-- No color inversion: the swatch shows the theme's real colors on any background. -->
     <Image Guid="$(AyuMirageImages)" ID="$(AyuMirageSwatch)" AllowColorInversion="false">
       <Source Uri="$(Resources)/AyuMirageSwatch.xaml" />
+    </Image>
+    <Image Guid="$(AyuMirageImages)" ID="$(AyuMirageReducedSwatch)" AllowColorInversion="false">
+      <Source Uri="$(Resources)/AyuMirageReducedSwatch.xaml" />
     </Image>
   </Images>
   <ImageLists />

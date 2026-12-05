@@ -6,8 +6,18 @@ namespace AyuMirage.Theme;
 /// <summary>Identifiers shared by the package, the command table and Visual Studio's Theme menu.</summary>
 internal static class ThemeIds
 {
-    /// <summary>The theme registered by AyuMirage.pkgdef.</summary>
+    /// <summary>The themes registered by AyuMirage.pkgdef.</summary>
     public static readonly Guid AyuMirage = new("244e17f8-fd8b-4da4-b6a1-438bf9f8c25e");
+
+    /// <summary>Ayu Mirage with Visual Studio 2017-style reduced syntax colors.</summary>
+    public static readonly Guid AyuMirageReduced = new("0239ad37-bc78-495a-95aa-9801791fcf25");
+
+    /// <summary>This extension's themes and the commands that put them into the Theme menu.</summary>
+    public static readonly (Guid ThemeId, int CommandId)[] OwnThemes =
+    [
+        (AyuMirage, ApplyAyuMirageCommand),
+        (AyuMirageReduced, ApplyAyuMirageReducedCommand),
+    ];
 
     public static readonly Guid HighContrast = new("a5c004b4-2d4b-494e-bf01-45fc492522c7");
 
@@ -44,4 +54,6 @@ internal static class ThemeIds
     public static readonly Guid CommandSet = new("2dbf9bea-accc-4797-98ae-e1b7d0385112");
 
     public const int ApplyAyuMirageCommand = 0x0100;
+
+    public const int ApplyAyuMirageReducedCommand = 0x0101;
 }
