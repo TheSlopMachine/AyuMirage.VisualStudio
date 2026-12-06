@@ -1,0 +1,66 @@
+name: Build and publish VSIX
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Visual Studio 2026 (18.x) with the extension development workload.
+    runs-on: windows-2025-vs2026
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read manifest version
+        id: version
+        shell: pwsh
+        run: |
+          $manifest = [xml](Get-Content src/AyuMirage.Theme/source.extension.vsixmanifest)
+          $version = $manifest.PackageManifest.Metadata.Identity.Version
+          "version=$version" >> $env:GITHUB_OUTPUT
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match the manifest version $version."
+          }
+
+      - name: Build VSIX
+        shell: pwsh
+        run: ./build.ps1
+
+      - name: Name the package after its version
+        shell: pwsh
+        run: Copy-Item artifacts/AyuMirage.vsix "artifacts/AyuMirage-${{ steps.version.outputs.version }}.vsix"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AyuMirage-vsix
+          path: artifacts/AyuMirage-${{ steps.version.outputs.version }}.vsix
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: AyuMirage-vsix
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME"
+          "AyuMirage-${{ needs.build.outputs.version }}.vsix"
+          --repo "$GITHUB_REPOSITORY"
+          --title "$GITHUB_REF_NAME"
+          --generate-notes
